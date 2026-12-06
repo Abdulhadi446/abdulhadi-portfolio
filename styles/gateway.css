@@ -114,6 +114,22 @@ html.js .gateway.show { opacity: 1; transform: none; }
   text-underline-offset: 3px;
 }
 
+.gw-profile {
+  margin-top: 22px;
+  font-family: var(--mono);
+  font-size: .74rem;
+  letter-spacing: .03em;
+}
+.gw-profile a {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--accent-line);
+  padding-bottom: 4px;
+  transition: color .2s, border-color .2s;
+}
+.gw-profile a:hover { color: var(--text); border-color: var(--accent); }
+.gw-profile a span { color: var(--accent); }
+
 .roles { display: grid; gap: 14px; }
 .role-btn {
   position: relative;

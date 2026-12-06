@@ -1,0 +1,7 @@
+# Netlify redirects for https://abdulhadi-sodeom.netlify.app/
+# The Abdulhadi Junaid profile page is served as static HTML at the clean,
+# canonical URL (no .html extension, no trailing slash).
+
+/abdulhadi-junaid        /abdulhadi-junaid.html   200
+/abdulhadi-junaid/       /abdulhadi-junaid.html   200
+/abdulhadi-junaid.html   /abdulhadi-junaid        301

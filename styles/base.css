@@ -243,6 +243,26 @@ footer { border-top: 1px solid var(--line); padding: 30px 0; margin-top: 40px; }
   html:not(.js) .menu-toggle { display: none; }
   html:not(.js) .mobile-menu { display: flex; }
 }
+
+/* Six nav items (five sections plus the profile) need a little air on
+   narrower desktops; without this the CTA wraps and overflows the pill. */
+.nav-home, .nav-cta { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 768px) {
+  /* the mobile menu carries the same back link, so the pill is redundant */
+  .nav-home { display: none; }
+}
+@media (max-width: 1120px) {
+  .nav-links { margin-left: 0; gap: 0; }
+  .nav-links a { padding: 8px 7px; font-size: .86rem; }
+  .nav-links a::after { left: 7px; right: 7px; }
+}
+@media (max-width: 920px) {
+  .nav-cta { display: none; }
+}
+@media (max-width: 820px) {
+  .nav-links a { padding: 8px 5px; font-size: .83rem; }
+  .nav-links a::after { left: 5px; right: 5px; }
+}
 @media (max-width: 560px) {
   body { font-size: 1rem; }
 }
