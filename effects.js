@@ -16,6 +16,9 @@
 (() => {
   'use strict';
 
+  // crawlers / automation: never the decorative motion layer
+  if (window.__isBot || document.documentElement.classList.contains('bot')) return;
+
   const CONFIG = {
     field:  { on: true, max: 44, density: 34000, alpha: .16, link: 108, linkAlpha: .085, speed: .12, repel: 130 },
     lens:   { on: true, head: 8, ink: 88, trailMs: 850, follow: .3 },

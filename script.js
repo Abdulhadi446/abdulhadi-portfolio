@@ -1,4 +1,20 @@
-document.documentElement.classList.add('js');
+/* ---------- crawler / automation detection ----------
+   Google (Googlebot, Google-InspectionTool, Google-Site-Verification, ...) and other
+   bots, plus any headless/automated browser, must NOT see the loading/boot screen or
+   hidden reveals. They get full content immediately. `.js` (which gates the boot
+   overlay, hidden reveals, hero animation, etc.) is only applied for humans whose
+   JavaScript actually runs; it is removed again for bots. No-JS and bot visitors
+   always get the no-JS layout. */
+const BOT_RE = /bot|crawl|spider|slurp|googlebot|google-inspectiontool|google-other|google-site-verification|google-read-aloud|adsbot-google|mediapartners-google|bingbot|bingpreview|duckduckbot|baiduspider|yandex|sogou|exabot|facebookexternalhit|facebot|twitterbot|linkedinbot|applebot|petalbot|semrushbot|ahrefsbot|mj12bot|dotbot|rogerbot|seznambot|bytespider|amazonbot|gptbot|chatgpt-user|oai-searchbot|ccbot|claudebot|claude-web|anthropic-ai|perplexitybot|perplexity-user|cohere-ai|diffbot|screaming-frog|httparchive/i;
+const isBot = (navigator.webdriver === true) || BOT_RE.test(navigator.userAgent || '');
+window.__isBot = isBot;
+
+if (isBot) {
+  document.documentElement.classList.add('bot');
+  document.documentElement.classList.remove('js');
+} else {
+  document.documentElement.classList.add('js');
+}
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -175,19 +191,24 @@ const runBoot = () => {
 };
 
 if (boot && gateway) {
-  // safety failsafe: never leave a user stuck on boot even on slow execution
-  window.setTimeout(finishBoot, 4500);
-  // reduced-motion users skip the whole thing
-  runBoot();
-  document.getElementById('bootSkip')?.addEventListener('click', finishBoot);
-  // allow Enter / Space anywhere to skip
-  document.addEventListener('keydown', (e) => {
-    if (!boot.classList.contains('done') && (e.key === 'Enter' || e.key === ' ')) {
-      if (document.getElementById('bootSkip') === document.activeElement) return; // let button handle it
-      e.preventDefault();
-      finishBoot();
-    }
-  });
+  if (isBot) {
+    // crawlers / automation: never the loading screen; reveal everything instantly
+    finishBoot();
+  } else {
+    // safety failsafe: never leave a user stuck on boot even on slow execution
+    window.setTimeout(finishBoot, 4500);
+    // reduced-motion users skip the whole thing
+    runBoot();
+    document.getElementById('bootSkip')?.addEventListener('click', finishBoot);
+    // allow Enter / Space anywhere to skip
+    document.addEventListener('keydown', (e) => {
+      if (!boot.classList.contains('done') && (e.key === 'Enter' || e.key === ' ')) {
+        if (document.getElementById('bootSkip') === document.activeElement) return; // let button handle it
+        e.preventDefault();
+        finishBoot();
+      }
+    });
+  }
 }
 
 /* ============================================================
