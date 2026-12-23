@@ -73,6 +73,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/motion.css">
 <link rel="stylesheet" href="styles/ai-ml-engineer.css">
 </head>
 <body>
@@ -114,7 +115,7 @@
   <header class="hero">
     <div class="hero-copy">
       <p class="eyebrow">AI/ML Engineer</p>
-      <h1 class="hero-title">Compressing models to their <span class="cond">essence</span>.</h1>
+      <h1 class="hero-title" data-reveal="cells">Compressing models to their <span class="cond">essence</span>.</h1>
       <p class="lede">Quantization, distillation, and evaluation. Making big models small enough to actually run, and proving they still work.</p>
       <div class="hero-cta">
         <a href="#work" class="btn btn-primary">See the work <span aria-hidden="true">&#8595;</span></a>
@@ -162,7 +163,7 @@
       <h2>Quantize. Distill.<br><span>Then measure.</span></h2>
       <p class="sec-sub">Research that ships as tools, checkpoints, and datasets anyone can pull.</p>
     </div>
-    <article class="work-featured reveal" data-tilt>
+    <article class="work-featured reveal" data-tilt data-preview="assets/work-trillionir.jpg">
       <div class="wf-grid">
         <div class="wf-main">
           <p class="wf-role">Open-source research</p>
@@ -379,5 +380,6 @@
 
 <script src="script.js"></script>
 <script src="effects.js"></script>
+<script src="instrument.js"></script>
 </body>
 </html>

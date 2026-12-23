@@ -1,0 +1,119 @@
+/* ============================================================
+   styles/motion.css  -  shared motion choreography
+   Loaded after base.css on every page. Purely cosmetic: delete
+   this file and instrument.js and the site is unchanged.
+   Bot and reduced-motion overrides live at the bottom.
+   ============================================================ */
+
+/* ---- cross-document page transition (progressive enhancement).
+   Browsers without support simply navigate as before. ---- */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root) {
+  animation: fx-vt-old .45s cubic-bezier(.7, 0, .2, 1) both;
+}
+::view-transition-new(root) {
+  animation: fx-vt-new .6s cubic-bezier(.7, 0, .2, 1) both;
+}
+@keyframes fx-vt-old {
+  to { opacity: 0; transform: scale(1.015); }
+}
+@keyframes fx-vt-new {
+  from { opacity: .35; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+
+/* ---- pointer instrument readout (injected by instrument.js) ---- */
+.fx-readout {
+  position: fixed; left: 0; top: 0; z-index: 56;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 10px;
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  pointer-events: none; white-space: nowrap;
+  opacity: 0; transform: translate3d(-100px, -100px, 0);
+  transition: opacity .18s ease;
+  will-change: transform;
+}
+.fx-readout::before {
+  content: ""; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+.fx-readout.on { opacity: 1; }
+
+/* ---- block-cell text reveal ([data-reveal="cells"]) ---- */
+.fx-cell { position: relative; display: inline-block; white-space: pre; }
+.fx-cell::before {
+  content: ""; position: absolute; inset: 0;
+  background: var(--text);
+  animation: fx-cell-block .34s step-end forwards;
+  animation-delay: calc(var(--i, 0) * 22ms);
+}
+@keyframes fx-cell-block {
+  0%, 55% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---- hover-follow work preview ([data-preview]) ---- */
+.fx-preview {
+  position: fixed; left: 0; top: 0; z-index: 54;
+  width: min(300px, 34vw); aspect-ratio: 16 / 10;
+  border: 1px solid var(--accent-line);
+  border-radius: 12px; overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--sh-2), 0 0 40px -20px var(--accent);
+  pointer-events: none;
+  opacity: 0; transform: translate3d(-200px, -200px, 0);
+  transition: opacity .22s ease;
+  will-change: transform;
+}
+.fx-preview.on { opacity: 1; }
+.fx-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- scroll progress rail ---- */
+.fx-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px;
+  z-index: 70; pointer-events: none;
+}
+.fx-progress > span {
+  display: block; height: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  transform: scaleX(0); transform-origin: 0 50%;
+  will-change: transform;
+}
+
+/* ---- shared helpers ---- */
+.fx-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px; background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size .35s cubic-bezier(.2, .7, .3, 1);
+}
+.fx-underline:hover, .fx-underline:focus-visible { background-size: 100% 1px; }
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+  .fx-readout, .fx-preview, .fx-progress { display: none !important; }
+  .fx-cell::before { animation: none !important; opacity: 0; }
+}
+
+/* ============================================================
+   CRAWLERS / AUTOMATION
+   ============================================================ */
+html.bot .fx-readout,
+html.bot .fx-preview,
+html.bot .fx-progress { display: none !important; }
+
+/* pointer-only layers never show on touch */
+@media (pointer: coarse) {
+  .fx-readout, .fx-preview { display: none !important; }
+}

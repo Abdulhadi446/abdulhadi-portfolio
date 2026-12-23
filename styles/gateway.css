@@ -196,3 +196,26 @@ html.js .gateway.show { opacity: 1; transform: none; }
   .role-btn { grid-template-columns: auto 1fr; }
   .role-arrow { display: none; }
 }
+
+/* ============================================================
+   MOTION SIGNATURE  (fx/gateway.js)
+   ============================================================ */
+.gateway { position: relative; }
+.gw-signal { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.gw-inner, .gw-foot { position: relative; z-index: 1; }
+
+.boot-mark { padding: 0 18px 18px; }
+.boot-mark span {
+  display: block;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 6vw, 2.7rem);
+  letter-spacing: -.05em;
+  line-height: 1;
+  color: transparent;
+  background-image: linear-gradient(90deg,
+    var(--accent) 0 calc(var(--p, 0) * 100%),
+    rgba(255, 255, 255, .07) calc(var(--p, 0) * 100%));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
