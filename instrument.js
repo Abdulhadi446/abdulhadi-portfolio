@@ -168,7 +168,7 @@
     }, { threshold: .35 });
 
     targets.forEach(el => observer.observe(el));
-    return () => { observer.disconnect(); timers.forEach(clearTimeout); };
+    return () => { observer.disconnect(); timers.forEach(timer => clearTimeout(timer)); };
   };
 
   /* ---- layer 3: hover-follow preview ----
